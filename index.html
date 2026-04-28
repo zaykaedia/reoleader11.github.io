@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CryptoPulse — криптовалюты простыми словами</title>
+  <meta name="description" content="Современный сайт про криптовалюту: Bitcoin, Ethereum, DeFi, безопасность, рынок и обучение." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070a12;
+      --bg-soft: #0d1324;
+      --card: rgba(255, 255, 255, 0.07);
+      --card-strong: rgba(255, 255, 255, 0.11);
+      --text: #f7f8ff;
+      --muted: #aab3c7;
+      --line: rgba(255, 255, 255, 0.13);
+      --green: #36ff9f;
+      --cyan: #4fdcff;
+      --orange: #ffb547;
+      --red: #ff5d6c;
+      --shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+      --radius: 28px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(54, 255, 159, 0.15), transparent 32%),
+        radial-gradient(circle at 85% 0%, rgba(79, 220, 255, 0.18), transparent 35%),
+        linear-gradient(180deg, #070a12 0%, #0a0f1d 44%, #05070d 100%);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(7, 10, 18, 0.78);
+      backdrop-filter: blur(18px);
+    }
+
+    .nav-inner {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      font-size: 22px;
+    }
+
+    .logo-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--green), var(--cyan));
+      color: #071013;
+      box-shadow: 0 0 35px rgba(54, 255, 159, 0.32);
+      font-weight: 900;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn {
+      border: 0;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 18px;
+      border-radius: 999px;
+      font-weight: 800;
+      color: var(--text);
+      background: var(--card);
+      border: 1px solid var(--line);
+      transition: 0.25s ease;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      background: var(--card-strong);
+    }
+
+    .btn-primary {
+      color: #04100b;
+      background: linear-gradient(135deg, var(--green), var(--cyan));
+      border-color: transparent;
+      box-shadow: 0 18px 45px rgba(54, 255, 159, 0.18);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 22px 60px rgba(54, 255, 159, 0.28);
+    }
+
+    .mobile-toggle {
+      display: none;
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--text);
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    .hero {
+      position: relative;
+      padding: 88px 0 64px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      gap: 44px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: rgba(54, 255, 159, 0.08);
+      color: #c8ffdf;
+      border: 1px solid rgba(54, 255, 159, 0.25);
+      font-weight: 800;
+      font-size: 13px;
+      margin-bottom: 22px;
+    }
+
+    .pulse-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 8px rgba(54, 255, 159, 0.12);
+    }
+
+    h1 {
+      font-size: clamp(42px, 7vw, 82px);
+      line-height: 0.94;
+      letter-spacing: -0.075em;
+      margin-bottom: 24px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, var(--green), var(--cyan), #ffffff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      font-size: 18px;
+      line-height: 1.7;
+      color: var(--muted);
+      max-width: 630px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 34px;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      max-width: 620px;
+    }
+
+    .stat {
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.055);
+      border-radius: 22px;
+      padding: 18px;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 24px;
+      margin-bottom: 4px;
+      letter-spacing: -0.04em;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .hero-card {
+      position: relative;
+      padding: 22px;
+      border-radius: 34px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.04)),
+        rgba(255, 255, 255, 0.04);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      background: radial-gradient(circle at 35% 20%, rgba(54, 255, 159, 0.22), transparent 35%);
+      pointer-events: none;
+    }
+
+    .terminal-top {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .dots {
+      display: flex;
+      gap: 7px;
+    }
+
+    .dots i {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .chart-box {
+      position: relative;
+      height: 260px;
+      border-radius: 24px;
+      background:
+        linear-gradient(rgba(255,255,255,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px),
+        linear-gradient(180deg, rgba(54,255,159,0.08), rgba(79,220,255,0.03));
+      background-size: 34px 34px, 34px 34px, cover;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .chart-line {
+      position: absolute;
+      left: 0;
+      bottom: 34px;
+      width: 100%;
+      height: 170px;
+    }
+
+    .coin-float {
+      position: absolute;
+      border-radius: 999px;
+      padding: 12px 14px;
+      background: rgba(7, 10, 18, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 16px 45px rgba(0, 0, 0, 0.26);
+      font-weight: 900;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    .coin-float small {
+      color: var(--muted);
+      margin-left: 8px;
+      font-weight: 800;
+    }
+
+    .coin-btc { top: 44px; left: 32px; }
+    .coin-eth { right: 28px; top: 112px; animation-delay: 0.7s; }
+    .coin-sol { left: 84px; bottom: 26px; animation-delay: 1.4s; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    section {
+      padding: 72px 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    .section-title {
+      max-width: 710px;
+    }
+
+    .eyebrow {
+      color: var(--green);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+      font-size: 12px;
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      font-size: clamp(32px, 4.5vw, 54px);
+      letter-spacing: -0.06em;
+      line-height: 1;
+      margin-bottom: 14px;
+    }
+
+    .section-title p {
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 16px;
+    }
+
+    .market-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .market-card, .feature-card, .article-card, .faq-item, .converter-card {
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: var(--radius);
+      box-shadow: 0 16px 50px rgba(0, 0, 0, 0.18);
+    }
+
+    .market-card {
+      padding: 20px;
+      transition: 0.25s ease;
+    }
+
+    .market-card:hover {
+      transform: translateY(-5px);
+      background: rgba(255, 255, 255, 0.085);
+    }
+
+    .coin-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+    }
+
+    .coin-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .coin-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      color: #081016;
+      background: linear-gradient(135deg, var(--green), var(--cyan));
+    }
+
+    .coin-info h3 {
+      font-size: 16px;
+      letter-spacing: -0.03em;
+    }
+
+    .coin-info span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 3px;
+      font-weight: 700;
+    }
+
+    .change {
+      font-size: 13px;
+      font-weight: 900;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: rgba(54, 255, 159, 0.11);
+      color: var(--green);
+    }
+
+    .change.down {
+      background: rgba(255, 93, 108, 0.11);
+      color: var(--red);
+    }
+
+    .price {
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: -0.06em;
+      margin-bottom: 7px;
+    }
+
+    .cap {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .feature-card {
+      padding: 26px;
+    }
+
+    .feature-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      background: rgba(54, 255, 159, 0.11);
+      border: 1px solid rgba(54, 255, 159, 0.2);
+      margin-bottom: 20px;
+    }
+
+    .feature-card h3, .article-card h3 {
+      font-size: 22px;
+      letter-spacing: -0.04em;
+      margin-bottom: 12px;
+    }
+
+    .feature-card p, .article-card p, .faq-content {
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 15px;
+    }
+
+    .academy {
+      border-radius: 42px;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      background:
+        radial-gradient(circle at 15% 20%, rgba(54, 255, 159, 0.18), transparent 30%),
+        linear-gradient(135deg, rgba(255,255,255,0.09), rgba(255,255,255,0.04));
+      padding: 34px;
+      box-shadow: var(--shadow);
+    }
+
+    .academy-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .lessons {
+      display: grid;
+      gap: 12px;
+    }
+
+    .lesson {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 16px;
+      border-radius: 22px;
+      background: rgba(7, 10, 18, 0.38);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .lesson-num {
+      width: 34px;
+      height: 34px;
+      flex: 0 0 auto;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--green), var(--cyan));
+      color: #04100b;
+      font-weight: 900;
+    }
+
+    .lesson strong {
+      display: block;
+      margin-bottom: 5px;
+      letter-spacing: -0.03em;
+    }
+
+    .lesson span {
+      color: var(--muted);
+      line-height: 1.55;
+      font-size: 14px;
+    }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .converter-card {
+      padding: 26px;
+    }
+
+    .converter-card h3 {
+      font-size: 24px;
+      letter-spacing: -0.05em;
+      margin-bottom: 16px;
+    }
+
+    .form-row {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    label {
+      color: var(--muted);
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    input, select {
+      width: 100%;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text);
+      border-radius: 18px;
+      padding: 15px 16px;
+      outline: none;
+      font: inherit;
+      font-weight: 700;
+    }
+
+    select option {
+      color: #0b1020;
+    }
+
+    input:focus, select:focus {
+      border-color: rgba(54, 255, 159, 0.55);
+      box-shadow: 0 0 0 4px rgba(54, 255, 159, 0.08);
+    }
+
+    .result-box {
+      margin-top: 18px;
+      border-radius: 22px;
+      padding: 18px;
+      background: rgba(54, 255, 159, 0.08);
+      border: 1px solid rgba(54, 255, 159, 0.18);
+    }
+
+    .result-box span {
+      color: var(--muted);
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .result-box strong {
+      font-size: 28px;
+      letter-spacing: -0.05em;
+    }
+
+    .risk-card {
+      padding: 26px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,181,71,0.22);
+      background: rgba(255, 181, 71, 0.08);
+    }
+
+    .risk-card h3 {
+      font-size: 24px;
+      letter-spacing: -0.05em;
+      margin-bottom: 14px;
+    }
+
+    .risk-card ul {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .risk-card li {
+      display: flex;
+      gap: 10px;
+    }
+
+    .risk-card li::before {
+      content: "⚠";
+      color: var(--orange);
+    }
+
+    .articles-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .article-card {
+      overflow: hidden;
+    }
+
+    .article-thumb {
+      height: 170px;
+      background:
+        radial-gradient(circle at 30% 20%, rgba(54, 255, 159, 0.3), transparent 32%),
+        linear-gradient(135deg, #101a31, #07101d);
+      border-bottom: 1px solid var(--line);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .article-thumb::after {
+      content: "";
+      position: absolute;
+      inset: 34px;
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 28px;
+      transform: rotate(-8deg);
+      box-shadow: 0 0 70px rgba(79,220,255,0.12);
+    }
+
+    .article-body {
+      padding: 22px;
+    }
+
+    .tag {
+      display: inline-flex;
+      color: var(--green);
+      background: rgba(54, 255, 159, 0.08);
+      border: 1px solid rgba(54, 255, 159, 0.2);
+      border-radius: 999px;
+      font-size: 12px;
+      padding: 7px 10px;
+      font-weight: 900;
+      margin-bottom: 14px;
+    }
+
+    .faq-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .faq-item {
+      overflow: hidden;
+    }
+
+    .faq-question {
+      width: 100%;
+      border: 0;
+      color: var(--text);
+      background: transparent;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: center;
+      padding: 22px;
+      cursor: pointer;
+      text-align: left;
+      font: inherit;
+      font-size: 17px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+    }
+
+    .faq-question span:last-child {
+      color: var(--green);
+      font-size: 24px;
+      transition: 0.25s ease;
+    }
+
+    .faq-content {
+      display: none;
+      padding: 0 22px 22px;
+    }
+
+    .faq-item.active .faq-content {
+      display: block;
+    }
+
+    .faq-item.active .faq-question span:last-child {
+      transform: rotate(45deg);
+    }
+
+    .cta {
+      padding-bottom: 96px;
+    }
+
+    .cta-box {
+      position: relative;
+      overflow: hidden;
+      border-radius: 44px;
+      padding: 48px;
+      background:
+        radial-gradient(circle at 18% 18%, rgba(54,255,159,0.22), transparent 32%),
+        radial-gradient(circle at 84% 50%, rgba(79,220,255,0.22), transparent 32%),
+        linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.045));
+      border: 1px solid rgba(255,255,255,0.14);
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .cta-box h2 {
+      max-width: 780px;
+      margin: 0 auto 16px;
+    }
+
+    .cta-box p {
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 680px;
+      margin: 0 auto 26px;
+    }
+
+    footer {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding: 28px 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      font-weight: 700;
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid, .academy-grid, .tools-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .market-grid, .features-grid, .articles-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .nav-links, .nav-actions {
+        display: none;
+      }
+
+      .mobile-toggle {
+        display: inline-grid;
+        place-items: center;
+      }
+
+      .nav.open .nav-links {
+        position: absolute;
+        left: 16px;
+        right: 16px;
+        top: 82px;
+        display: grid;
+        gap: 4px;
+        padding: 12px;
+        border-radius: 24px;
+        background: rgba(7, 10, 18, 0.96);
+        border: 1px solid var(--line);
+        box-shadow: var(--shadow);
+      }
+
+      .nav.open .nav-links a {
+        padding: 14px;
+        border-radius: 16px;
+      }
+
+      .nav.open .nav-links a:hover {
+        background: rgba(255,255,255,0.07);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero {
+        padding-top: 56px;
+      }
+
+      .stats-row, .market-grid, .features-grid, .articles-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-head {
+        display: block;
+      }
+
+      .hero-actions .btn,
+      .cta-box .btn {
+        width: 100%;
+      }
+
+      .academy, .cta-box {
+        padding: 24px;
+        border-radius: 30px;
+      }
+
+      .footer-inner {
+        display: grid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a href="#" class="logo" aria-label="CryptoPulse home">
+        <span class="logo-icon">₿</span>
+        <span>CryptoPulse</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Основная навигация">
+        <a href="#market">Рынок</a>
+        <a href="#learn">Обучение</a>
+        <a href="#tools">Инструменты</a>
+        <a href="#articles">Статьи</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#learn" class="btn">Начать</a>
+        <a href="#tools" class="btn btn-primary">Конвертер</a>
+      </div>
+
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Открыть меню">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge"><span class="pulse-dot"></span> Криптовалюты, рынок и безопасность</div>
+          <h1>Понимай крипту <span class="gradient-text">без сложных слов</span></h1>
+          <p>
+            CryptoPulse — это сайт для новичков и тех, кто хочет разбираться в Bitcoin, Ethereum, DeFi,
+            кошельках, рисках и движении рынка. Никаких обещаний легких денег — только понятная база.
+          </p>
+          <div class="hero-actions">
+            <a href="#learn" class="btn btn-primary">Изучить базу</a>
+            <a href="#market" class="btn">Смотреть рынок</a>
+          </div>
+
+          <div class="stats-row">
+            <div class="stat">
+              <strong>24/7</strong>
+              <span>рынок работает без выходных</span>
+            </div>
+            <div class="stat">
+              <strong>10+</strong>
+              <span>тем для новичка</span>
+            </div>
+            <div class="stat">
+              <strong>0</strong>
+              <span>финансовых обещаний</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-card" aria-label="Демо-график криптовалют">
+          <div class="terminal-top">
+            <div class="dots"><i></i><i></i><i></i></div>
+            <span>LIVE MARKET DEMO</span>
+          </div>
+          <div class="chart-box">
+            <svg class="chart-line" viewBox="0 0 560 190" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="lineGradient" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#36ff9f" />
+                  <stop offset="100%" stop-color="#4fdcff" />
+                </linearGradient>
+                <linearGradient id="areaGradient" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#36ff9f" stop-opacity="0.22" />
+                  <stop offset="100%" stop-color="#36ff9f" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+              <path d="M0 142 C48 118 70 126 112 90 C154 54 190 72 226 86 C264 102 294 74 330 48 C372 18 406 66 448 46 C492 24 520 40 560 18 L560 190 L0 190 Z" fill="url(#areaGradient)" />
+              <path d="M0 142 C48 118 70 126 112 90 C154 54 190 72 226 86 C264 102 294 74 330 48 C372 18 406 66 448 46 C492 24 520 40 560 18" fill="none" stroke="url(#lineGradient)" stroke-width="7" stroke-linecap="round" />
+            </svg>
+
+            <div class="coin-float coin-btc">BTC <small>+2.4%</small></div>
+            <div class="coin-float coin-eth">ETH <small>+1.8%</small></div>
+            <div class="coin-float coin-sol">SOL <small>-0.6%</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="market">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-title">
+            <div class="eyebrow">Market</div>
+            <h2>Популярные монеты</h2>
+            <p>Демо-карточки с примерными данными. В реальном проекте сюда можно подключить API CoinGecko или Binance.</p>
+          </div>
+          <button class="btn" id="refreshPrices">Обновить демо-цены</button>
+        </div>
+
+        <div class="market-grid" id="marketGrid"></div>
+      </div>
+    </section>
+
+    <section id="learn">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-title">
+            <div class="eyebrow">Education</div>
+            <h2>Что важно понять сначала</h2>
+            <p>Криптовалюта — это не только графики. Важно понимать технологию, риски, хранение и психологию рынка.</p>
+          </div>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon">🔐</div>
+            <h3>Кошельки и ключи</h3>
+            <p>Главное правило: кто владеет приватным ключом, тот владеет монетами. Храни seed-фразу офлайн и никому её не отправляй.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>Рынок и волатильность</h3>
+            <p>Цена может резко расти и падать. Не заходи в сделку только из-за шума, новостей или чужих обещаний.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">🧠</div>
+            <h3>Психология инвестора</h3>
+            <p>FOMO, жадность и паника часто опаснее плохой монеты. План, риск-менеджмент и дисциплина важнее эмоций.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container academy">
+        <div class="academy-grid">
+          <div class="section-title">
+            <div class="eyebrow">Crypto Academy</div>
+            <h2>Мини-курс для новичка</h2>
+            <p>
+              Добавь этот блок в свой проект как бесплатный лид-магнит: человек читает базу,
+              начинает доверять сайту и переходит дальше в канал, курс или консультацию.
+            </p>
+            <br />
+            <a href="#articles" class="btn btn-primary">Читать материалы</a>
+          </div>
+
+          <div class="lessons">
+            <div class="lesson">
+              <div class="lesson-num">1</div>
+              <div><strong>Что такое блокчейн</strong><span>Цепочка записей, которую сложно подделать, потому что данные проверяются сетью.</span></div>
+            </div>
+            <div class="lesson">
+              <div class="lesson-num">2</div>
+              <div><strong>Bitcoin против альткоинов</strong><span>Bitcoin часто считают цифровым активом №1, а альткоины дают разные идеи и риски.</span></div>
+            </div>
+            <div class="lesson">
+              <div class="lesson-num">3</div>
+              <div><strong>Биржа, кошелёк и безопасность</strong><span>Биржа удобна для сделок, но для хранения лучше понимать личные кошельки.</span></div>
+            </div>
+            <div class="lesson">
+              <div class="lesson-num">4</div>
+              <div><strong>Как не попасться на скам</strong><span>Не верь гарантированной прибыли, закрытым сигналам и просьбам отправить seed-фразу.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tools">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-title">
+            <div class="eyebrow">Tools</div>
+            <h2>Инструменты</h2>
+            <p>Простой демо-конвертер и блок с предупреждениями. Курсы внутри кода можно заменить на реальные данные.</p>
+          </div>
+        </div>
+
+        <div class="tools-grid">
+          <div class="converter-card">
+            <h3>Крипто-конвертер</h3>
+            <div class="form-row">
+              <label for="amount">Сумма в USD</label>
+              <input type="number" id="amount" value="100" min="1" />
+            </div>
+            <div class="form-row">
+              <label for="coinSelect">Монета</label>
+              <select id="coinSelect">
+                <option value="BTC">Bitcoin</option>
+                <option value="ETH">Ethereum</option>
+                <option value="SOL">Solana</option>
+                <option value="TON">Toncoin</option>
+              </select>
+            </div>
+            <button class="btn btn-primary" id="convertBtn" style="width:100%">Рассчитать</button>
+            <div class="result-box">
+              <span>Ты получишь примерно</span>
+              <strong id="convertResult">0.0016 BTC</strong>
+            </div>
+          </div>
+
+          <div class="risk-card">
+            <h3>Перед покупкой проверь</h3>
+            <ul>
+              <li>Есть ли у проекта понятная идея, команда и документация.</li>
+              <li>Не обещают ли тебе фиксированную прибыль без риска.</li>
+              <li>На какой бирже торгуется монета и есть ли ликвидность.</li>
+              <li>Не покупаешь ли ты актив только потому, что его рекламируют.</li>
+              <li>Сколько ты готов потерять без вреда для своей жизни.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="articles">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-title">
+            <div class="eyebrow">Articles</div>
+            <h2>Материалы для сайта</h2>
+            <p>Эти карточки можно заменить на реальные статьи, новости, обзоры монет или посты из твоего Telegram-канала.</p>
+          </div>
+        </div>
+
+        <div class="articles-grid">
+          <article class="article-card">
+            <div class="article-thumb"></div>
+            <div class="article-body">
+              <span class="tag">База</span>
+              <h3>Что такое Bitcoin простыми словами</h3>
+              <p>Разбираем, почему Bitcoin называют цифровым активом и чем он отличается от обычных денег.</p>
+            </div>
+          </article>
+
+          <article class="article-card">
+            <div class="article-thumb"></div>
+            <div class="article-body">
+              <span class="tag">Безопасность</span>
+              <h3>Как хранить seed-фразу</h3>
+              <p>Короткий чек-лист: что делать, чего избегать и почему скриншот в телефоне — плохая идея.</p>
+            </div>
+          </article>
+
+          <article class="article-card">
+            <div class="article-thumb"></div>
+            <div class="article-body">
+              <span class="tag">Рынок</span>
+              <h3>Почему цена резко падает</h3>
+              <p>Ликвидации, новости, паника, крупные игроки и эмоции толпы — основные причины движения рынка.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-title">
+            <div class="eyebrow">FAQ</div>
+            <h2>Частые вопросы</h2>
+            <p>Блок можно использовать для доверия: коротко отвечай на главные страхи и вопросы новичков.</p>
+          </div>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item active">
+            <button class="faq-question"><span>Можно ли быстро заработать на криптовалюте?</span><span>+</span></button>
+            <div class="faq-content">Можно получить прибыль, но быстрые деньги всегда идут вместе с высоким риском. Не стоит воспринимать крипту как гарантированный заработок.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question"><span>Что безопаснее: биржа или личный кошелёк?</span><span>+</span></button>
+            <div class="faq-content">Биржа удобна для торговли, но личный кошелёк даёт больше контроля. При этом ответственность за seed-фразу полностью на тебе.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question"><span>С какой суммы начинать?</span><span>+</span></button>
+            <div class="faq-content">Только с той суммы, которую тебе не страшно потерять. Для обучения можно начинать с минимальных сумм и сначала изучить базу.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question"><span>Что такое скам в крипте?</span><span>+</span></button>
+            <div class="faq-content">Скам — это мошеннический проект или схема, где людей заманивают обещаниями прибыли, а потом забирают деньги или доступ к кошельку.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container">
+        <div class="cta-box">
+          <h2>Создай свою крипто-платформу с нормальной подачей</h2>
+          <p>
+            Этот шаблон можно превратить в блог, обучающий сайт, лендинг для Telegram-канала,
+            страницу проекта или основу для крипто-медиа.
+          </p>
+          <a href="#market" class="btn btn-primary">Вернуться к рынку</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> CryptoPulse. Информация не является финансовой рекомендацией.</p>
+      <div class="footer-links">
+        <a href="#learn">Обучение</a>
+        <a href="#tools">Инструменты</a>
+        <a href="#faq">FAQ</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const coins = [
+      { symbol: "BTC", name: "Bitcoin", price: 64200, change: 2.4, cap: "1.26T", icon: "₿" },
+      { symbol: "ETH", name: "Ethereum", price: 3180, change: 1.8, cap: "382B", icon: "Ξ" },
+      { symbol: "SOL", name: "Solana", price: 144, change: -0.6, cap: "66B", icon: "S" },
+      { symbol: "TON", name: "Toncoin", price: 5.82, change: 3.1, cap: "20B", icon: "T" }
+    ];
+
+    const rates = {
+      BTC: 64200,
+      ETH: 3180,
+      SOL: 144,
+      TON: 5.82
+    };
+
+    const marketGrid = document.getElementById("marketGrid");
+    const refreshPrices = document.getElementById("refreshPrices");
+    const amount = document.getElementById("amount");
+    const coinSelect = document.getElementById("coinSelect");
+    const convertBtn = document.getElementById("convertBtn");
+    const convertResult = document.getElementById("convertResult");
+    const mobileToggle = document.getElementById("mobileToggle");
+    const nav = document.getElementById("nav");
+
+    function formatPrice(value) {
+      return new Intl.NumberFormat("en-US", {
+        style: "currency",
+        currency: "USD",
+        maximumFractionDigits: value > 100 ? 0 : 2
+      }).format(value);
+    }
+
+    function renderMarket() {
+      marketGrid.innerHTML = coins.map((coin) => {
+        const changeClass = coin.change < 0 ? "change down" : "change";
+        const changeText = coin.change > 0 ? `+${coin.change.toFixed(1)}%` : `${coin.change.toFixed(1)}%`;
+
+        return `
+          <article class="market-card">
+            <div class="coin-head">
+              <div class="coin-info">
+                <div class="coin-icon">${coin.icon}</div>
+                <div>
+                  <h3>${coin.name}</h3>
+                  <span>${coin.symbol}</span>
+                </div>
+              </div>
+              <div class="${changeClass}">${changeText}</div>
+            </div>
+            <div class="price">${formatPrice(coin.price)}</div>
+            <div class="cap">Market cap: $${coin.cap}</div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function updateDemoPrices() {
+      coins.forEach((coin) => {
+        const randomMove = 1 + ((Math.random() - 0.48) / 28);
+        coin.price = coin.price * randomMove;
+        coin.change = coin.change + (Math.random() - 0.5) * 1.3;
+        rates[coin.symbol] = coin.price;
+      });
+      renderMarket();
+      convertCrypto();
+    }
+
+    function convertCrypto() {
+      const usd = Number(amount.value) || 0;
+      const coin = coinSelect.value;
+      const result = usd / rates[coin];
+      const decimals = coin === "BTC" ? 6 : coin === "ETH" ? 5 : 3;
+      convertResult.textContent = `${result.toFixed(decimals)} ${coin}`;
+    }
+
+    document.querySelectorAll(".faq-question").forEach((button) => {
+      button.addEventListener("click", () => {
+        button.closest(".faq-item").classList.toggle("active");
+      });
+    });
+
+    refreshPrices.addEventListener("click", updateDemoPrices);
+    convertBtn.addEventListener("click", convertCrypto);
+    amount.addEventListener("input", convertCrypto);
+    coinSelect.addEventListener("change", convertCrypto);
+
+    mobileToggle.addEventListener("click", () => {
+      nav.classList.toggle("open");
+    });
+
+    document.querySelectorAll(".nav-links a").forEach((link) => {
+      link.addEventListener("click", () => nav.classList.remove("open"));
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    renderMarket();
+    convertCrypto();
+  </script>
+</body>
+</html>
